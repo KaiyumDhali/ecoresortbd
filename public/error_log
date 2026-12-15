@@ -1,0 +1,84 @@
+[22-Sep-2024 10:41:41 UTC] PHP Warning:  symlink(): File exists in /home/atmshopbd/public_html/sonali/public/symlink.php on line 12
+[22-Sep-2024 10:42:14 UTC] PHP Warning:  symlink(): File exists in /home/atmshopbd/public_html/sonali/public/symlink.php on line 12
+[02-Feb-2025 10:57:31 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[07-Apr-2025 20:05:34 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[12-Apr-2025 15:14:41 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[13-Apr-2025 03:21:03 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[15-Apr-2025 06:54:12 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0". You are running 8.1.32. in /home/beachvalleyresor/public_html/vendor/composer/platform_check.php on line 24
+[19-Apr-2025 01:18:19 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[24-Apr-2025 01:05:26 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[11-May-2025 23:03:28 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[13-May-2025 05:29:09 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[31-May-2025 11:25:28 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[31-May-2025 19:42:14 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[01-Jun-2025 10:17:22 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[01-Jun-2025 21:39:07 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[01-Jun-2025 23:57:28 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[05-Jun-2025 08:04:46 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[05-Jun-2025 19:15:13 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[06-Jun-2025 03:47:04 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[07-Jun-2025 05:50:41 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[08-Jun-2025 02:07:42 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[09-Jun-2025 17:28:05 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[11-Jun-2025 15:55:44 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[12-Jun-2025 20:33:47 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[12-Jun-2025 22:40:55 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[13-Jun-2025 15:42:04 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[04-Jul-2025 01:37:56 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[07-Jul-2025 18:05:06 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[08-Jul-2025 08:14:51 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[11-Jul-2025 07:34:27 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[12-Jul-2025 08:48:33 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[12-Jul-2025 16:10:34 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[20-Jul-2025 20:56:45 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[02-Aug-2025 21:43:44 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[04-Aug-2025 02:08:45 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[04-Aug-2025 14:08:49 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[04-Aug-2025 17:30:22 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[10-Aug-2025 11:11:02 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[27-Aug-2025 15:10:35 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[19-Dec-2025 16:43:30 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[22-Dec-2025 20:16:30 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[02-Jan-2026 09:37:53 Asia/Dhaka] PHP Fatal error:  Uncaught UnexpectedValueException: Writing to the log file failed: Write of 23688 bytes failed with errno=122 Disk quota exceeded
+The exception occurred while attempting to log: Undefined variable $errors (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php) (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php) (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php)
+Context: {"exception":{}} in /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Handler/StreamHandler.php:186
+Stack trace:
+#0 /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Handler/AbstractProcessingHandler.php(44): Monolog\Handler\StreamHandler->write()
+#1 /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Logger.php(390): Monolog\Handler\AbstractProcessingHandler->handle()
+#2 /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Logger.php(645): Monolog\Logger->addRecord()
+#3 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Log/Logger.php(184): Monolog\Logger->error()
+#4 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Log/Logger.php(97): Illuminate\Log\Logger->writeLog()
+#5 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Log/LogManager.php(681): Illuminate\Log\Logger->error()
+#6 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(317): Illuminate\Log\LogManager->error()
+#7 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(278): Illuminate\Foundation\Exceptions\Handler->reportThrowable()
+#8 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(730): Illuminate\Foundation\Exceptions\Handler->report()
+#9 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(650): Illuminate\Foundation\Exceptions\Handler->renderHttpException()
+#10 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(556): Illuminate\Foundation\Exceptions\Handler->prepareResponse()
+#11 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(473): Illuminate\Foundation\Exceptions\Handler->renderExceptionResponse()
+#12 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(218): Illuminate\Foundation\Except[18-Jan-2026 15:09:48 UTC] PHP Warning:  symlink(): File exists in /home/beachvalleyresor/public_html/public/symlink.php on line 12
+[22-Jun-2026 19:38:33 Asia/Dhaka] PHP Fatal error:  Uncaught UnexpectedValueException: Writing to the log file failed: Write of 23688 bytes failed with errno=122 Disk quota exceeded
+The exception occurred while attempting to log: Undefined variable $errors (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php) (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php) (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php)
+Context: {"exception":{}} in /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Handler/StreamHandler.php:186
+Stack trace:
+#0 /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Handler/AbstractProcessingHandler.php(44): Monolog\Handler\StreamHandler->write()
+#1 /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Logger.php(390): Monolog\Handler\AbstractProcessingHandler->handle()
+#2 /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Logger.php(645): Monolog\Logger->addRecord()
+#3 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Log/Logger.php(184): Monolog\Logger->error()
+#4 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Log/Logger.php(97): Illuminate\Log\Logger->writeLog()
+#5 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Log/LogManager.php(681): Illuminate\Log\Logger->error()
+#6 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(317): Illuminate\Log\LogManager->error()
+#7 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(278): Illuminate\Foundation\Exceptions\Handler->reportThrowable()
+#8 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(730): Illuminate\Foundation\Exceptions\Handler->report()
+#9 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(650): Illuminate\Foundation\Exceptions\Handler->renderHttpException()
+#10 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(556): Illuminate\Foundation\Exceptions\Handler->prepareResponse()
+#11 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php(473): Illuminate\Foundation\Exceptions\Handler->renderExceptionResponse()
+#12 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(218): Illuminate\Foundation\Exceptions\Handler->render()
+#13 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(195): Illuminate\Foundation\Bootstrap\HandleExceptions->renderHttpResponse()
+#14 /home/beachvalleyresor/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(255): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#15 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->Illuminate\Foundation\Bootstrap\{closure}()
+#16 {main}
+  thrown in /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Handler/StreamHandler.php on line 186
+[22-Jun-2026 19:38:33 Asia/Dhaka] PHP Fatal error:  Uncaught UnexpectedValueException: Writing to the log file failed: Write of 23688 bytes failed with errno=122 Disk quota exceeded
+The exception occurred while attempting to log: Undefined variable $errors (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php) (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php) (View: /home/beachvalleyresor/public_html/resources/views/layout/master.blade.php)
+Context: {"exception":{}} in /home/beachvalleyresor/public_html/vendor/monolog/monolog/src/Monolog/Handler/StreamHandler.php:186
+Stack tr
