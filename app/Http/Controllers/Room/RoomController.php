@@ -55,7 +55,7 @@ class RoomController extends Controller
         // Handle thumbnail image
         if ($request->hasFile('thumbnail_image')) {
             $thumbnail = $request->file('thumbnail_image');
-            $thumbnailName = now()->format('d-m-Y-H-i-s') . '-' . $thumbnail->getClientOriginalName();
+            $thumbnailName = now()->format('d-m-Y-H-i-s') . '-' . \Illuminate\Support\Str::random(8) . '.' . $thumbnail->extension();
             $thumbnailPath = $thumbnail->storeAs('public/images/room', $thumbnailName);
     
             // Save the path to the database
@@ -68,7 +68,7 @@ class RoomController extends Controller
         // Handle multiple gallery images
         if ($request->hasFile('image')) {
             foreach ($request->file('image') as $image) {
-                $name = now()->format('d-m-Y-H-i-s') . '-' . $image->getClientOriginalName();
+                $name = now()->format('d-m-Y-H-i-s') . '-' . \Illuminate\Support\Str::random(8) . '.' . $image->extension();
                 $imagePath = $image->storeAs('public/images/room', $name);
     
                 RoomDetail::create([
@@ -132,7 +132,7 @@ class RoomController extends Controller
             Storage::delete('public/'.$room->thumbnail_image);
         }
         $file = $request->file('thumbnail_image');
-        $path = $file->storeAs('public/images/room', now()->format('d-m-Y-H-i-s').'-'.$file->getClientOriginalName());
+        $path = $file->storeAs('public/images/room', now()->format('d-m-Y-H-i-s').'-'.\Illuminate\Support\Str::random(8).'.'.$file->extension());
         $room->thumbnail_image = str_replace('public/', '', $path);
         $room->save();
     }
@@ -145,7 +145,7 @@ class RoomController extends Controller
                 if(Storage::exists('public/'.$image->image_path)){
                     Storage::delete('public/'.$image->image_path);
                 }
-                $path = $file->storeAs('public/images/room', now()->format('d-m-Y-H-i-s').'-'.$file->getClientOriginalName());
+                $path = $file->storeAs('public/images/room', now()->format('d-m-Y-H-i-s').'-'.\Illuminate\Support\Str::random(8).'.'.$file->extension());
                 $image->image_path = str_replace('public/', '', $path);
                 $image->save();
             }
@@ -155,7 +155,7 @@ class RoomController extends Controller
     // Add new gallery images
     if($request->hasFile('image')){
         foreach($request->file('image') as $file){
-            $path = $file->storeAs('public/images/room', now()->format('d-m-Y-H-i-s').'-'.$file->getClientOriginalName());
+            $path = $file->storeAs('public/images/room', now()->format('d-m-Y-H-i-s').'-'.\Illuminate\Support\Str::random(8).'.'.$file->extension());
             RoomDetail::create([
                 'room_id' => $room->id,
                 'image_path' => str_replace('public/', '', $path),

@@ -22,7 +22,7 @@ class GalleryController extends Controller
 
     if ($request->hasFile('image')) {
         foreach ($request->file('image') as $file) {
-            $name = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $name = time() . '_' . uniqid() . '.' . $file->extension();
             $imagePath = $file->storeAs('public/images/gallery', $name);
 
             // Save to the correct table and column
@@ -45,7 +45,7 @@ public function update(Request $request, $id)
 
     if ($request->hasFile('image')) {
         // Generate a unique name for the new image
-        $name = time() . '_' . uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
+        $name = time() . '_' . uniqid() . '.' . $request->file('image')->extension();
         $imagePath = $request->file('image')->storeAs('public/images/gallery', $name);
 
         // Delete the old image file if it exists

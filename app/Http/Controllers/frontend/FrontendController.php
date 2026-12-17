@@ -2,183 +2,146 @@
 
 namespace App\Http\Controllers\frontend;
 
-use App\Models\cr;
-use Illuminate\Http\Request;
-use App\Models\FrontendModel;
-use App\Models\Customer;
-use App\Models\Booking;
-use App\Models\CompanySetting;
-use App\Models\Slider;
-use App\Models\Gallery;
-use App\Models\Room;
-use App\Models\FrontendBookings;
 use App\Http\Controllers\Controller;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-
+use App\Models\CompanySetting;
+use App\Models\FrontendBookings;
+use App\Models\FrontendModel;
+use App\Models\Gallery;
+use App\Models\Slider;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class FrontendController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-     public function index()
+    private function ttl(): int
     {
-        $galleryImages = Gallery::all(); // Fetch all gallery images
-        $sliders = Slider::all(); 
-        $company=CompanySetting::first();
-    $booking = Booking::with(['room'])->get();
-    
-            //  dd($booking);
-    
-        
-        // Fetch all rooms from the database
-        $rooms = FrontendModel::with('details','types')->limit(3)->get();
-
-
-        return view('pages.frontend.index.index', compact('rooms','booking','sliders','galleryImages','company'));
+        return config('resort.cache_ttl', 600);
     }
-    
-    
-    
-            public function gallary()
+
+    /** Company settings are shown on every page, so keep them cached. */
+    private function company(): ?CompanySetting
     {
-        $galleryImages = Gallery::latest()->get();
- $company=CompanySetting::first();
-        return view('pages.frontend.index.gallary', compact('galleryImages','company'));
+        return Cache::remember('fe.company', $this->ttl(), fn () => CompanySetting::first());
     }
-    
-    
+
+    private function activeRooms()
+    {
+        return Cache::remember('fe.rooms', $this->ttl(), fn () => FrontendModel::with('types:id,type_name')
+            ->where('status', 1)
+            ->orderBy('price_per_night')
+            ->get(['id', 'roomtype_id', 'room_number', 'capacity', 'price_per_night', 'description', 'thumbnail_image']));
+    }
+
+    public function index()
+    {
+        return view('pages.frontend.index.index', [
+            'company'  => $this->company(),
+            'sliders'  => Cache::remember('fe.sliders', $this->ttl(), fn () => Slider::latest('id')->get(['id', 'slider_image'])),
+            'rooms'    => $this->activeRooms()->take(6),
+            'galleryImages' => Cache::remember('fe.gallery.home', $this->ttl(), fn () => Gallery::latest('id')->limit(8)->get(['id', 'image'])),
+        ]);
+    }
+
+    public function gallary()
+    {
+        return view('pages.frontend.index.gallary', [
+            'company' => $this->company(),
+            'galleryImages' => Cache::remember('fe.gallery.all', $this->ttl(), fn () => Gallery::latest('id')->get(['id', 'image'])),
+        ]);
+    }
+
     public function roomview()
     {
-        // Fetch rooms with their detailed information
-        $rooms = Room::paginate(6);
-       
-       
-        $company=CompanySetting::first();
-        return view('pages.frontend.index.room', compact('rooms','company'));
+        return view('pages.frontend.index.room', [
+            'company' => $this->company(),
+            'rooms' => $this->activeRooms(),
+            'searched' => false,
+            'fields' => [],
+        ]);
     }
+
     public function aboutview()
     {
-        $company=CompanySetting::first();
-        return view('pages.frontend.index.about',compact('company'));
+        return view('pages.frontend.index.about', ['company' => $this->company()]);
     }
 
     public function contactview()
     {
-        $company=CompanySetting::first();
-        $contact = CompanySetting::first();
-        return view('pages.frontend.index.contact',compact('contact','company'));
+        $company = $this->company();
+        return view('pages.frontend.index.contact', ['company' => $company, 'contact' => $company]);
     }
+
+    public function contactSend(Request $request)
+    {
+        $data = $request->validate([
+            'name'    => ['required', 'string', 'max:120'],
+            'phone'   => ['nullable', 'string', 'max:20'],
+            'email'   => ['required', 'email', 'max:150'],
+            'message' => ['required', 'string', 'max:3000'],
+            'website' => ['nullable', 'max:0'], // honeypot: bots fill it, humans never see it
+        ]);
+
+        $company = $this->company();
+        if ($company?->company_email) {
+            try {
+                Mail::raw(
+                    "Name: {$data['name']}\nPhone: " . ($data['phone'] ?? '-') . "\nEmail: {$data['email']}\n\n{$data['message']}",
+                    fn ($m) => $m->to($company->company_email)->replyTo($data['email'])->subject('Website enquiry from ' . $data['name'])
+                );
+            } catch (\Throwable $e) {
+                // Never lose an enquiry just because SMTP is down: keep it in the log.
+                Log::warning('Contact mail failed', ['error' => $e->getMessage(), 'enquiry' => collect($data)->except('website')->all()]);
+            }
+        }
+
+        return back()->with('success', 'Thank you! We have received your message and will get back to you shortly.');
+    }
+
     public function roomdetails($id)
     {
-        $room = FrontendModel::with(['details', 'room_type'])->findOrFail($id);
-        $company = CompanySetting::first();
-    
-        // Fetch bookings where status is not 'canceled' (Booking_status != 2)
+        $room = FrontendModel::with(['details', 'types'])->where('status', 1)->findOrFail($id);
+
         $bookings = FrontendBookings::where('room_id', $id)
-            ->where('Booking_status', '!=', 2) // Exclude canceled bookings
+            ->where('Booking_status', '!=', 2)
+            ->whereDate('check_out_date', '>=', Carbon::today())
             ->get(['check_in_date', 'check_out_date'])
-            ->map(function ($booking) {
-                return [
-                    'start' => $booking->check_in_date,
-                    'end' => \Carbon\Carbon::parse($booking->check_out_date)->format('Y-m-d'), // Include departure day
-                ];
-            });
-    
-        // Pass room details and availability to the view
-        return view('pages.frontend.index.roomdetails', compact('room', 'bookings', 'company'));
-    }
-    
-    
-    
+            ->map(fn ($b) => [
+                'start' => Carbon::parse($b->check_in_date)->format('Y-m-d'),
+                'end'   => Carbon::parse($b->check_out_date)->format('Y-m-d'),
+            ]);
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        $related = $this->activeRooms()->where('id', '!=', $room->id)->take(3);
+
+        return view('pages.frontend.index.roomdetails', [
+            'room' => $room, 'bookings' => $bookings, 'company' => $this->company(), 'related' => $related,
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(cr $cr)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(cr $cr)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, cr $cr)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(cr $cr)
-    {
-        //
-    }
+    /** Availability search: rooms with no non-cancelled booking overlapping the requested dates. */
     public function search(Request $request)
     {
-        $company = CompanySetting::first();
-        $validatedData = $request->validate([
-            'check_in_date' => ['required', 'date'],
-            'check_out_date' => ['required', 'date'],
-            'capacity' => ['nullable', 'integer'], // Optional capacity filter
+        $v = $request->validate([
+            'check_in_date'  => ['required', 'date', 'after_or_equal:today'],
+            'check_out_date' => ['required', 'date', 'after_or_equal:check_in_date'],
+            'capacity'       => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
-    
-        $roomsQuery = FrontendModel::with('details')
+
+        $rooms = FrontendModel::with('types:id,type_name')
             ->where('status', 1)
-            ->where(function ($query) use ($validatedData) {
-                $query->whereDoesntHave('booking', function (Builder $q) use ($validatedData) {
-                    $q->where('booking_status', '!=', 2) // Ignore rooms with booking_status = 2
-                      ->where(function ($q) use ($validatedData) {
-                          $q->where('check_in_date', '<=', $validatedData['check_out_date'])
-                            ->where('check_out_date', '>=', $validatedData['check_in_date']);
-                      });
-                });
-            });
-    
-        // Apply capacity filter if provided
-        if (!empty($validatedData['capacity'])) {
-            $roomsQuery->where('capacity', '>=', $validatedData['capacity']);
-        }
-    
-        // Paginate the results
-        $rooms = $roomsQuery->paginate(6);
-    
-        // Passing data to the view
-        $searched = true;
-        $fields = $validatedData;
-    
-        return view('pages.frontend.index.room', compact('rooms', 'searched', 'fields', 'company'));
+            ->whereDoesntHave('booking', function ($q) use ($v) {
+                $q->where('Booking_status', '!=', 2)
+                  ->where('check_in_date', '<=', $v['check_out_date'])
+                  ->where('check_out_date', '>=', $v['check_in_date']);
+            })
+            ->when(!empty($v['capacity']), fn ($q) => $q->where('capacity', '>=', $v['capacity']))
+            ->orderBy('price_per_night')
+            ->get(['id', 'roomtype_id', 'room_number', 'capacity', 'price_per_night', 'description', 'thumbnail_image']);
+
+        return view('pages.frontend.index.room', [
+            'company' => $this->company(), 'rooms' => $rooms, 'searched' => true, 'fields' => $v,
+        ]);
     }
-    
-    
-    
-    
 }

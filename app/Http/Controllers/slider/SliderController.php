@@ -21,7 +21,7 @@ class SliderController extends Controller
 
         if ($request->hasFile('image')) {
             foreach ($request->file('image') as $file) {
-                $name = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                $name = time() . '_' . uniqid() . '.' . $file->extension();
                 $imagePath = $file->storeAs('public/images/room', $name);
 
                 Slider::create([
@@ -42,7 +42,7 @@ class SliderController extends Controller
         $slider = Slider::findOrFail($id);
 
         if ($request->hasFile('slider_image')) {
-            $name = time() . '_' . uniqid() . '.' . $request->file('slider_image')->getClientOriginalExtension();
+            $name = time() . '_' . uniqid() . '.' . $request->file('slider_image')->extension();
             $imagePath = $request->file('slider_image')->storeAs('public/images/room', $name);
 
             // Optionally, delete the old image

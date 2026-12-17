@@ -356,6 +356,31 @@
 
 <div class="bo-wrap" id="boWrap">
 
+    {{-- ========== TODAY AT THE RESORT (operations) ========== --}}
+    @php
+        $opsBase = fn () => DB::table('bookings')->where('status', 1)->where('Booking_status', '!=', 2);
+        $arrivals   = $opsBase()->whereDate('check_in_date', $today)->count();
+        $departures = $opsBase()->whereDate('check_out_date', $today)->count();
+        $inHouse    = $opsBase()->whereDate('check_in_date', '<=', $today)->whereDate('check_out_date', '>=', $today)->count();
+        $pendingApp = DB::table('bookings')->where('status', 1)->where('Booking_status', 0)->distinct()->count('booking_no');
+        $opsCards = [
+            ['Arrivals today', $arrivals, 'ki-entrance-right', route('booking.index')],
+            ['Departures today', $departures, 'ki-exit-right', route('booking.index')],
+            ['Rooms occupied', $inHouse . ' / ' . $total_room, 'ki-home-2', route('booking.index')],
+            ['Pending approval', $pendingApp, 'ki-time', route('booking.index')],
+        ];
+    @endphp
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px">
+        @foreach ($opsCards as [$label, $val, $ico, $href])
+            <a href="{{ $href }}" class="card" style="text-decoration:none;border-radius:14px">
+                <div class="card-body d-flex align-items-center gap-4 py-5">
+                    <div class="rounded-circle bg-light-primary d-flex align-items-center justify-content-center" style="width:48px;height:48px"><i class="ki-outline {{ $ico }} fs-2 text-primary"></i></div>
+                    <div><div class="fs-2 fw-bold text-gray-900">{{ $val }}</div><div class="text-muted fs-7">{{ $label }}</div></div>
+                </div>
+            </a>
+        @endforeach
+    </div>
+
     {{-- ========== HERO ========== --}}
     <div class="bo-hero">
         <div class="bo-hero-l">

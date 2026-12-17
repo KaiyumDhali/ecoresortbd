@@ -20,3 +20,27 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
+
+# ---- Performance: compression + long-lived static asset caching ----
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml font/ttf
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpe?g|png|webp|svg|woff2?|css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+# Never execute uploaded scripts from storage/uploads (blocks webshell-style files like *.php56)
+<IfModule mod_rewrite.c>
+    RewriteRule ^storage/.*\.(php[0-9]*|phtml|phar|pl|py|sh|cgi)$ - [F,L]
+</IfModule>

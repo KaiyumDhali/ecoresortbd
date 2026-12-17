@@ -139,12 +139,13 @@ Route::get('/gallery', [FrontendController::class, 'gallary'])->name('gallery.in
 Route::get('/room', [FrontendController::class, 'roomview'])->name('room2.index');
 Route::get('/about', [FrontendController::class, 'aboutview'])->name('about.index');
 Route::get('/contact', [FrontendController::class, 'contactview'])->name('contact.index');
+Route::post('/contact', [FrontendController::class, 'contactSend'])->middleware('throttle:5,1')->name('contact.send');
 Route::get('/roomdetails/{id}', [FrontendController::class, 'roomdetails'])->name('roomdetails.index');
 // Route::get('/check-availability', [FrontendController::class, 'checkAvailability'])->name('check.availability');
 Route::match(['get', 'post'], '/rooms', [FrontendController::class, 'search'])->name('rooms.search');
 
 //Booking
-Route::post('/book-room', [FrontendBookingController::class, 'frontendbookRoom'])->name('book.room');
+Route::post('/book-room', [FrontendBookingController::class, 'frontendbookRoom'])->middleware('throttle:6,1')->name('book.room');
 
 
 

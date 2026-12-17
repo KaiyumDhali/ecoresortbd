@@ -26,8 +26,8 @@ class SocialiteController extends Controller
                 return redirect()->to('/');
             }
 
-            $newUser = $this->createUser($user);
-            auth()->login($newUser, true);
+            // Never auto-create accounts from social login (admin panel is invite-only).
+            abort(403, 'No account is registered for this email.');
         }
 
         // request login from social site

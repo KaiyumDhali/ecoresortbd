@@ -130,3 +130,11 @@ if (!function_exists('formatCurrency')) {
 
 
 
+
+if (!function_exists('fe_img')) {
+    /** Public URL for an image stored on the public disk; falls back to a placeholder. */
+    function fe_img(?string $path, string $fallback = 'assets2/img/room1.jpg'): string
+    {
+        return $path ? asset(\Illuminate\Support\Facades\Storage::url($path)) : asset($fallback);
+    }
+}

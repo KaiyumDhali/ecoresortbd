@@ -273,7 +273,7 @@
                     <a class="menu-link {{ request()->routeIs('bookingDetails.reports') ? 'active' : '' }}"
                         href="{{ route('bookingDetails.reports') }}">
                         <i class="bi bi-grid-fill fs-2"></i>
-                        <span class="menu-title ms-4">Rooking Details Reports</span>
+                        <span class="menu-title ms-4">Booking Details Report</span>
                         {{-- <span class="menu-arrow"></span> --}}
                     </a>
                     <!--end:Menu link-->

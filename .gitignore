@@ -16,3 +16,11 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# Secrets, DB dumps (contain customer PII) and server logs must never be committed
+.env-web
+/db/*.sql
+*.sql
+/public/error_log
+error_log
+/public/symlink.php
